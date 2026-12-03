@@ -145,7 +145,7 @@ export default function UploadPanel({ onComplete }: { onComplete: (result: Asses
           </> : <>
             <div className="drop-icon"><Upload size={23} strokeWidth={1.65} aria-hidden="true" /></div>
             <strong>Drag and drop your file here</strong>
-            <button ref={browseButton} type="button" className="button button-outline browse" onClick={() => input.current?.click()} disabled={validating}>
+            <button ref={browseButton} type="button" className="button button-outline button-compact browse" onClick={() => input.current?.click()} disabled={validating}>
               Browse files
             </button>
           </>}
@@ -155,7 +155,7 @@ export default function UploadPanel({ onComplete }: { onComplete: (result: Asses
         {selection && <DatasetPreviewTable dataset={selection.preview} />}
         <div className="sample-row">
           <a href={sampleUrl} className="text-link" download="mindgauge-sample.csv"><Download size={17} /> Download sample dataset</a>
-          {demoMode && <button type="button" className="text-button" onClick={useSample} disabled={validating}>Use sample</button>}
+          {demoMode && <button type="button" className="button button-soft button-compact" onClick={useSample} disabled={validating}>Use sample</button>}
         </div>
         <label className="consent">
           <input type="checkbox" checked={consented} onChange={(event) => setConsented(event.target.checked)}

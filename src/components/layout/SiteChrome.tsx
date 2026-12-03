@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Menu, ShieldCheck, X } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 
 const links = [
@@ -20,15 +20,21 @@ export function Header() {
   const { pathname, hash, key } = useLocation()
   const [openAt, setOpenAt] = useState<string | null>(null)
   const menuOpen = openAt === key
+  const navigation = useRef<HTMLElement>(null)
+  const menuButton = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (menuOpen) navigation.current?.querySelector('a')?.focus()
+  }, [menuOpen])
 
   return <header className="site-header no-print">
     <div className="container nav-inner">
       <Brand />
-      <nav id="site-navigation" className={`site-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation"
+      <nav ref={navigation} id="site-navigation" className={`site-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation"
         onKeyDown={(event) => {
           if (event.key === 'Escape') {
             setOpenAt(null)
-            document.getElementById('mobile-menu-button')?.focus()
+            menuButton.current?.focus()
           }
         }}>
         {links.map((link) => {
@@ -41,7 +47,7 @@ export function Header() {
       </nav>
       <div className="nav-actions">
         <Link to="/#assessment" className="button button-accent nav-cta" onClick={() => setOpenAt(null)}>Start assessment</Link>
-        <button type="button" className="icon-button mobile-menu" id="mobile-menu-button" aria-controls="site-navigation" aria-expanded={menuOpen}
+        <button ref={menuButton} type="button" className="icon-button mobile-menu" aria-controls="site-navigation" aria-expanded={menuOpen}
           aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} onClick={() => setOpenAt(menuOpen ? null : key)}>
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
