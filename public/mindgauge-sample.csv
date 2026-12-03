@@ -1,0 +1,7 @@
+record_id,screen_time_hours,social_media_hours,gaming_hours,sleep_hours,sleep_quality,physical_activity_minutes,stress_level
+MG-001,5.2,1.2,0.6,7.7,8,45,3
+MG-002,7.1,2.4,0.8,6.6,7,30,5
+MG-003,8.4,3.1,1.1,6.1,6,25,6
+MG-004,4.8,1.0,0.4,8.0,8,55,2
+MG-005,9.2,3.6,1.7,5.3,4,15,8
+MG-006,8.5,3.1,2.0,5.3,5,22,7
