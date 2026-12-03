@@ -1,4 +1,4 @@
-import { Activity, ChartNoAxesCombined, ChartPie, ClipboardCheck, Database, FileUp, Gauge, ScanLine, ShieldCheck, Sprout } from 'lucide-react'
+import { Activity, ChartNoAxesCombined, ChartPie, ClipboardCheck, FileUp, Gauge, ScanLine, ShieldCheck, Sprout } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import UploadPanel from '../components/upload/UploadPanel'
 import type { Assessment } from '../types/assessment'
@@ -22,15 +22,14 @@ export default function Home({ onComplete }: { onComplete: (result: Assessment) 
   return <>
     <div className="container hero">
       <div className="hero-editorial">
-        <div className="eyebrow hero-eyebrow"><Activity size={16} strokeWidth={2} aria-hidden="true" /> Mental wellness assessment</div>
         <h1 id="page-title" tabIndex={-1}>Understand your mind.<br /><em>Find your balance.</em></h1>
         <p>Explore how sleep, screen time, activity, and other everyday habits relate to your mental wellness.</p>
         <div className="hero-actions">
           <Link to="/#assessment" className="button button-primary">Start assessment</Link>
           <Link to="/#how-it-works" className="text-link">How it works</Link>
         </div>
-        <figure className="hero-photo">
-          <img src={`${import.meta.env.BASE_URL}morning-valley.jpg`} alt="Morning mist settling between layers of forested hills" fetchPriority="high" />
+        <figure className="hero-art">
+          <img src={`${import.meta.env.BASE_URL}balance-stones.webp`} width={1000} height={370} alt="" />
         </figure>
       </div>
       <UploadPanel onComplete={onComplete} />
@@ -57,9 +56,9 @@ export default function Home({ onComplete }: { onComplete: (result: Assessment) 
       </ul>
     </section>
 
-    <section id="about" className="about-section" tabIndex={-1}>
+    <section id="about" className="about-section" aria-labelledby="about-title" tabIndex={-1}>
       <div className="container about-inner">
-        <div><span className="eyebrow"><Database size={15} aria-hidden="true" /> University capstone</span><h2>About MindGauge AI</h2></div>
+        <h2 id="about-title">About MindGauge</h2>
         <p>MindGauge AI explores how lifestyle and technology-use indicators can support mental wellness awareness. It brings patterns in sleep, activity, stress, and digital habits together so you can reflect on them and track changes over time.</p>
       </div>
     </section>

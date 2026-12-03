@@ -52,3 +52,5 @@ The response must include at least one valid score, classification, individual p
 Files and results exist in browser memory for the current visit. A reload clears the assessment. The browser sends live files only after consent. Any server-side retention is controlled by the assessment service.
 
 MindGauge AI supports wellness awareness and education. It does not provide a clinical diagnosis or replace professional healthcare advice.
+
+The homepage artwork was rendered from [Rock 09 by Jenelle van Heerden](https://polyhaven.com/a/rock_09), a [CC0 model from Poly Haven](https://polyhaven.com/license).

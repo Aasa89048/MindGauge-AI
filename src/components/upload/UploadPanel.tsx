@@ -145,7 +145,6 @@ export default function UploadPanel({ onComplete }: { onComplete: (result: Asses
           </> : <>
             <div className="drop-icon"><Upload size={23} strokeWidth={1.65} aria-hidden="true" /></div>
             <strong>Drag and drop your file here</strong>
-            <span className="drop-meta">CSV or XLSX · Up to 10 MB</span>
             <button ref={browseButton} type="button" className="button button-outline browse" onClick={() => input.current?.click()} disabled={validating}>
               Browse files
             </button>
