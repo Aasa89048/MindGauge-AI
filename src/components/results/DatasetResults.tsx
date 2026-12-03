@@ -56,7 +56,7 @@ export default function DatasetResults({ assessment }: { assessment: Assessment 
   const page = Math.min(requestedPage, pages - 1)
   const first = page * pageSize
 
-  return <section className="result-panel dataset-results" aria-labelledby="individual-title">
+  return <section className="result-panel dataset-results spotlight-surface" aria-labelledby="individual-title">
     <div className="result-section-title"><ChartPie size={20} aria-hidden="true" /><div><h2 id="individual-title">Dataset results</h2><p>Explore the risk distribution and individual assessments.</p></div></div>
     <div className="dataset-overview">
       <dl className="dataset-numbers">

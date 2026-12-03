@@ -99,7 +99,7 @@ export default function UploadPanel({ onComplete }: { onComplete: (result: Asses
     }
   }
 
-  return <section id="assessment" className="upload-panel" aria-labelledby="assessment-title" tabIndex={-1}>
+  return <section id="assessment" className="upload-panel spotlight-surface" aria-labelledby="assessment-title" tabIndex={-1}>
     <div className="upload-heading">
       <div className="symbol-tile"><FileSpreadsheet size={22} strokeWidth={1.7} aria-hidden="true" /></div>
       <div><h2 id="assessment-title">Upload your dataset</h2><p>Add a lifestyle dataset to begin your assessment.</p></div>

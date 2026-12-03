@@ -3,7 +3,7 @@ import { risks } from '../../types/assessment'
 import type { RiskDistribution as Counts } from '../../types/assessment'
 import { riskLabels } from '../../utils/results'
 
-const colors = { low: '#438068', moderate: '#B67B32', high: '#AD514A' }
+const colors = { low: 'var(--chart-low)', moderate: 'var(--chart-moderate)', high: 'var(--chart-high)' }
 
 export default function RiskDistribution({ counts }: { counts: Counts }) {
   const data = risks.map((risk) => ({ risk, name: riskLabels[risk], value: counts[risk], fill: colors[risk] }))
