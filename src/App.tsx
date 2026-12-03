@@ -1,5 +1,5 @@
-import { MotionConfig, useReducedMotion } from 'framer-motion'
-import { lazy, Suspense, useEffect, useState, type PointerEvent } from 'react'
+import { MotionConfig } from 'framer-motion'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { Footer, Header } from './components/layout/SiteChrome'
 import Home from './pages/Home'
@@ -8,19 +8,8 @@ import type { Assessment } from './types/assessment'
 
 const Results = lazy(() => import('./pages/Results'))
 
-function moveSpotlight(event: PointerEvent<HTMLElement>) {
-  if (event.pointerType !== 'mouse' || !(event.target instanceof Element)) return
-  const surface = event.target.closest<HTMLElement>('.spotlight-surface')
-  if (!surface || !event.currentTarget.contains(surface)) return
-
-  const { left, top } = surface.getBoundingClientRect()
-  surface.style.setProperty('--spot-x', `${Math.round(event.clientX - left)}px`)
-  surface.style.setProperty('--spot-y', `${Math.round(event.clientY - top)}px`)
-}
-
 export default function App() {
   const [assessment, setAssessment] = useState<Assessment | null>(null)
-  const reduceMotion = useReducedMotion()
   const { pathname, hash, key } = useLocation()
   const navigate = useNavigate()
 
@@ -50,7 +39,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Header />
-      <main id="main-content" tabIndex={-1} onPointerMove={reduceMotion ? undefined : moveSpotlight}>
+      <main id="main-content" tabIndex={-1}>
         <Suspense fallback={<div className="container route-loading" role="status"><Spinner /> Opening results…</div>}>
           <Routes>
             <Route path="/results" element={<Results assessment={assessment} onStartNew={startNewAssessment} />} />

@@ -35,7 +35,7 @@ export default function Results({ assessment, onStartNew }: { assessment: Assess
 
     {assessment.demo && <div className="demo-notice"><FlaskConical size={20} aria-hidden="true" /><div><strong>Demo Data — Not a Real Prediction</strong><p>These sample results illustrate how the report works. They are independent of the values in your uploaded file.</p></div></div>}
 
-    <section className="assessment-overview spotlight-surface" aria-label="Assessment overview">
+    <section className="assessment-overview surface-panel" aria-label="Assessment overview">
       <dl>
         <div><dt><FileSpreadsheet size={16} aria-hidden="true" /> Dataset</dt><dd title={assessment.filename}>{assessment.filename}</dd></div>
         <div><dt><CalendarDays size={16} aria-hidden="true" /> Assessment date</dt><dd><time dateTime={assessment.assessed_at}>
@@ -47,24 +47,24 @@ export default function Results({ assessment, onStartNew }: { assessment: Assess
     </section>
 
     <div className="key-results">
-      <section className="score-panel spotlight-surface" aria-label="Wellness score">
+      <section className="score-panel surface-panel" aria-label="Wellness score">
         <div className="score-title"><Gauge size={21} strokeWidth={1.7} aria-hidden="true" /><h2>{averageOnly ? 'Average wellness score' : 'Wellness score'}</h2></div>
         <ScoreGauge score={assessment.wellness_score ?? assessment.average_wellness_score} />
       </section>
-      <section className="risk-panel spotlight-surface" aria-label="Risk classification"><RiskSummary assessment={assessment} /></section>
+      <section className="risk-panel surface-panel" aria-label="Risk classification"><RiskSummary assessment={assessment} /></section>
     </div>
 
-    <section className="result-panel lifestyle-panel spotlight-surface" aria-labelledby="indicators-title">
+    <section className="result-panel lifestyle-panel surface-panel" aria-labelledby="indicators-title">
       <div className="result-section-title"><Activity size={20} aria-hidden="true" /><div><h2 id="indicators-title">Lifestyle indicators</h2><p>Reported values from the assessment service.</p></div></div>
       <IndicatorsList indicators={assessment.indicators} />
     </section>
 
     <div className="support-grid">
-      <section className="result-panel spotlight-surface" aria-labelledby="factors-title">
+      <section className="result-panel surface-panel" aria-labelledby="factors-title">
         <div className="result-section-title"><Layers3 size={20} aria-hidden="true" /><div><h2 id="factors-title">Contributing factors</h2><p>These factors describe associations observed by the model.</p></div></div>
         <FactorList factors={assessment.contributing_factors} />
       </section>
-      <section className="result-panel spotlight-surface" aria-labelledby="recommendations-title">
+      <section className="result-panel surface-panel" aria-labelledby="recommendations-title">
         <div className="result-section-title"><Sprout size={20} aria-hidden="true" /><div><h2 id="recommendations-title">Personalised recommendations</h2><p>Suggested actions to consider as part of your routine.</p></div></div>
         <RecommendationList recommendations={assessment.recommendations} />
       </section>

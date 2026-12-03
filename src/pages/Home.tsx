@@ -36,7 +36,7 @@ export default function Home({ onComplete }: { onComplete: (result: Assessment) 
       <div className="container">
         <div className="section-heading"><h2>How it works</h2><p>From a dataset to a clearer picture of your habits.</p></div>
         <ol className="steps">
-          {steps.map(({ title, copy, icon: Icon }) => <li className="spotlight-surface" key={title}>
+          {steps.map(({ title, copy, icon: Icon }) => <li className="surface-panel" key={title}>
             <span className="step-icon"><Icon size={22} strokeWidth={1.7} aria-hidden="true" /></span>
             <div><h3>{title}</h3><p>{copy}</p></div>
           </li>)}
@@ -47,7 +47,7 @@ export default function Home({ onComplete }: { onComplete: (result: Assessment) 
     <section className="container features-section" aria-labelledby="features-title">
       <div className="section-heading"><h2 id="features-title">What your assessment includes</h2></div>
       <ul className="feature-list">
-        {features.map(({ title, copy, icon: Icon }) => <li className="spotlight-surface" key={title}>
+        {features.map(({ title, copy, icon: Icon }) => <li className="surface-panel" key={title}>
           <span className="symbol-tile"><Icon size={20} strokeWidth={1.7} aria-hidden="true" /></span>
           <div><h3>{title}</h3><p>{copy}</p></div>
         </li>)}
@@ -55,7 +55,7 @@ export default function Home({ onComplete }: { onComplete: (result: Assessment) 
     </section>
 
     <section id="about" className="about-section" aria-labelledby="about-title" tabIndex={-1}>
-      <div className="container about-inner spotlight-surface">
+      <div className="container about-inner surface-panel">
         <h2 id="about-title">About MindGauge</h2>
         <p>MindGauge AI explores how lifestyle and technology-use indicators can support mental wellness awareness. It brings patterns in sleep, activity, stress, and digital habits together so you can reflect on them and track changes over time.</p>
       </div>
