@@ -11,7 +11,9 @@ const links = [
 
 function Brand() {
   return <Link className="brand" to="/" aria-label="MindGauge AI home">
-    <img src={`${import.meta.env.BASE_URL}mindgauge.svg`} width="37" height="37" alt="" />
+    <svg width="37" height="37" viewBox="7 7 26 26" fill="none" aria-hidden="true">
+      <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.65" d="M20 12.5c-1-2.8-5.5-2.8-6.5.6-2.6.3-3.8 3-2.6 5.1-2.6 1.5-2 5.4.5 6.3.1 3.3 3.8 4.7 6.3 3.1.7-.5 1.4-1.1 2.3-1.1s1.6.6 2.3 1.1c2.5 1.6 6.2.2 6.3-3.1 2.5-.9 3.1-4.8.5-6.3 1.2-2.1 0-4.8-2.6-5.1-.9-3.4-5.5-3.4-6.5-.6Zm-5 7.5h2.6l1.4-2.7 2 5 1.4-2.3H25" />
+    </svg>
     <span>MindGauge AI</span>
   </Link>
 }
