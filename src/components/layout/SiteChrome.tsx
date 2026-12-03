@@ -12,7 +12,7 @@ const links = [
 function Brand() {
   return <Link className="brand" to="/" aria-label="MindGauge AI home">
     <img src={`${import.meta.env.BASE_URL}mindgauge.svg`} width="37" height="37" alt="" />
-    <span>MindGauge <span className="brand-ai">AI</span></span>
+    <span>MindGauge AI</span>
   </Link>
 }
 
@@ -40,7 +40,7 @@ export function Header() {
         })}
       </nav>
       <div className="nav-actions">
-        <Link to="/#assessment" className="button button-primary nav-cta" onClick={() => setOpenAt(null)}>Start assessment</Link>
+        <Link to="/#assessment" className="button button-accent nav-cta" onClick={() => setOpenAt(null)}>Start assessment</Link>
         <button type="button" className="icon-button mobile-menu" id="mobile-menu-button" aria-controls="site-navigation" aria-expanded={menuOpen}
           aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} onClick={() => setOpenAt(menuOpen ? null : key)}>
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
